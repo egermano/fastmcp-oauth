@@ -1,5 +1,8 @@
 node_modules
 dist
 .env*
+!.env.example
 worker
 .edge
+.pnpm-store
+coverage

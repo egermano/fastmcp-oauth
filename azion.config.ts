@@ -1,33 +1,27 @@
-/**
- * This file was automatically generated based on your preset configuration.
- *
- * For better type checking and IntelliSense:
- * 1. Install azion config as dev dependency:
- *    npm install -D @aziontech/config
- *
- * 2. Use defineConfig:
- *    import { defineConfig } from '@aziontech/config'
- *
- * 3. Replace the configuration with defineConfig:
- *    export default defineConfig({
- *      // Your configuration here
- *    })
- *
- * For more configuration options, visit:
- * https://github.com/aziontech/lib/tree/main/packages/config
- */
+import { defineConfig } from '@aziontech/config'
 
-export default {
+/**
+ * Azion IaC for the fastmcp-oauth POC.
+ *
+ * Resource names are kept as "fastmcp-oauth" on purpose: azion/azion.json maps
+ * them to the IDs created by the first deploy, so `azion deploy` updates those
+ * resources instead of creating new ones.
+ *
+ * All OIDC settings come from Azion environment variables (see .env.example),
+ * never from this file.
+ */
+export default defineConfig({
   version: 4,
   build: {
-    preset: 'javascript',
-    polyfills: true
+    preset: 'typescript',
+    entry: 'src/index.ts',
+    polyfills: true,
   },
   functions: [
     {
       name: 'fastmcp-oauth',
-      path: './functions/index.js'
-    }
+      path: './functions/index.js',
+    },
   ],
   applications: [
     {
@@ -44,28 +38,28 @@ export default {
                   variable: '${uri}',
                   conditional: 'if',
                   operator: 'matches',
-                  argument: '^/'
-                }
-              ]
+                  argument: '^/',
+                },
+              ],
             ],
             behaviors: [
               {
                 type: 'run_function',
                 attributes: {
-                  value: 'fastmcp-oauth'
-                }
-              }
-            ]
-          }
-        ]
+                  value: 'fastmcp-oauth',
+                },
+              },
+            ],
+          },
+        ],
       },
       functionsInstances: [
         {
           name: 'fastmcp-oauth',
-          ref: 'fastmcp-oauth'
-        }
-      ]
-    }
+          ref: 'fastmcp-oauth',
+        },
+      ],
+    },
   ],
   workloads: [
     {
@@ -80,11 +74,11 @@ export default {
           strategy: {
             type: 'default',
             attributes: {
-              application: 'fastmcp-oauth'
-            }
-          }
-        }
-      ]
-    }
-  ]
-}
+              application: 'fastmcp-oauth',
+            },
+          },
+        },
+      ],
+    },
+  ],
+})

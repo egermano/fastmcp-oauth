@@ -1,7 +1,7 @@
 {
   "name": "fastmcp-oauth",
   "bucket": "",
-  "preset": "javascript",
+  "preset": "typescript",
   "env": "production",
   "prefix": "20261208114747",
   "rotate-prefix": true,
