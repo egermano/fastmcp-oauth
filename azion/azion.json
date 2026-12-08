@@ -3,12 +3,23 @@
   "bucket": "",
   "preset": "javascript",
   "env": "production",
-  "prefix": "",
+  "prefix": "20261208114747",
   "rotate-prefix": true,
-  "function": [],
+  "not-first-run": true,
+  "function": [
+    {
+      "id": 112123,
+      "name": "fastmcp-oauth",
+      "file": "",
+      "args": "azion/args.json",
+      "instance-id": 65600,
+      "instance-name": "",
+      "cache-id": 0
+    }
+  ],
   "application": {
-    "id": 0,
-    "name": "__DEFAULT__"
+    "id": 1796749127,
+    "name": "fastmcp-oauth"
   },
   "domain": {
     "id": 0,
@@ -22,15 +33,26 @@
   "origin": null,
   "rules-engine": {
     "created": false,
-    "rules": null
+    "rules": [
+      {
+        "id": 1564446,
+        "name": "Execute Function",
+        "phase": "request"
+      }
+    ]
   },
   "cache-settings": null,
   "workloads": {
-    "id": 0,
-    "name": "",
-    "domains": null,
-    "url": "",
-    "deployment_id": null
+    "id": 1796740611,
+    "name": "fastmcp-oauth",
+    "domains": [],
+    "url": "https://d4wzcks77nu.map.azionedge.net",
+    "deployment_id": [
+      {
+        "id": 366467,
+        "name": "fastmcp-oauth"
+      }
+    ]
   },
   "connectors": null
 }

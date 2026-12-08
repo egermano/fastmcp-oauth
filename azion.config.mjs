@@ -25,13 +25,13 @@ export default {
   },
   functions: [
     {
-      name: '$FUNCTION_NAME',
+      name: 'fastmcp-oauth',
       path: './functions/index.js'
     }
   ],
   applications: [
     {
-      name: '$APPLICATION_NAME',
+      name: 'fastmcp-oauth',
       rules: {
         request: [
           {
@@ -52,7 +52,7 @@ export default {
               {
                 type: 'run_function',
                 attributes: {
-                  value: '$FUNCTION_NAME'
+                  value: 'fastmcp-oauth'
                 }
               }
             ]
@@ -61,26 +61,26 @@ export default {
       },
       functionsInstances: [
         {
-          name: '$FUNCTION_INSTANCE_NAME',
-          ref: '$FUNCTION_NAME'
+          name: 'fastmcp-oauth',
+          ref: 'fastmcp-oauth'
         }
       ]
     }
   ],
   workloads: [
     {
-      name: '$WORKLOAD_NAME',
+      name: 'fastmcp-oauth',
       active: true,
       infrastructure: 1,
       deployments: [
         {
-          name: '$DEPLOYMENT_NAME',
+          name: 'fastmcp-oauth',
           current: true,
           active: true,
           strategy: {
             type: 'default',
             attributes: {
-              application: '$APPLICATION_NAME'
+              application: 'fastmcp-oauth'
             }
           }
         }
