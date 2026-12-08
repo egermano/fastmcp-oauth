@@ -46,6 +46,8 @@ azion deploy
 MCP_URL=https://<domínio>/mcp MCP_TOKEN=<access token> pnpm smoke
 ```
 
+**CI:** toda PR roda `typecheck` + `test:coverage` no GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
 ## Limitações
 
 - Só access tokens **JWT**. Token opaco, como o do Google, não funciona.
